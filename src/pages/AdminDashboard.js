@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { mockUsers } from '../utils/mockData';
 import '../styles/Dashboard.css';
 
 function AdminDashboard() {
-  const { user, logout, payments, confirmPayment } = useAuth();
+  const { user, logout, payments, users, confirmPayment } = useAuth();
   const [activeTab, setActiveTab] = useState('payments');
   const [filterStatus, setFilterStatus] = useState('all');
 
-  const students = mockUsers.filter(u => u.role === 'student');
+  const students = users.filter(u => u.role === 'student');
   
   const filteredPayments = payments.filter(payment => {
     if (filterStatus === 'all') return true;

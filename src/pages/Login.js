@@ -25,9 +25,9 @@ function Login() {
     try {
       let result;
       if (isLogin) {
-        result = login(formData.email, formData.password);
+        result = await login(formData.email, formData.password);
       } else {
-        result = register(formData);
+        result = await register(formData);
       }
 
       if (!result.success) {
